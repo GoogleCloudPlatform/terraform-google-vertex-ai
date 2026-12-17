@@ -361,19 +361,9 @@ spec:
           - roles/modelarmor.floorSettingsAdmin
           - roles/artifactregistry.reader
     services:
+      - aiplatform.googleapis.com
       - cloudresourcemanager.googleapis.com
       - serviceusage.googleapis.com
-      - iamcredentials.googleapis.com
-      - iam.googleapis.com
-      - cloudbilling.googleapis.com
-      - cloudkms.googleapis.com
-      - servicenetworking.googleapis.com
-      - secretmanager.googleapis.com
-      - notebooks.googleapis.com
-      - aiplatform.googleapis.com
-      - iap.googleapis.com
-      - modelarmor.googleapis.com
-      - dlp.googleapis.com
     providerVersions:
       - source: hashicorp/google
         version: ">= 7.19, < 8"
