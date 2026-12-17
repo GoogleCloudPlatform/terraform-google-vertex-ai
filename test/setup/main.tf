@@ -14,6 +14,160 @@
  * limitations under the License.
  */
 
+locals {
+  per_module_services = {
+    "root" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+    "agent-engine" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+    "agent-engine-nightly" = [
+      "aiplatform.googleapis.com",
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+    ]
+    "feature-online-store" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+    "model-armor-floorsetting" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+    "model-armor-template" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+    "semantic-governance-policy" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+    "semantic-governance-policy-engine" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+    "workbench" = [
+      "cloudresourcemanager.googleapis.com",
+      "serviceusage.googleapis.com",
+      "iamcredentials.googleapis.com",
+      "iam.googleapis.com",
+      "cloudbilling.googleapis.com",
+      "cloudkms.googleapis.com",
+      "servicenetworking.googleapis.com",
+      "secretmanager.googleapis.com",
+      "notebooks.googleapis.com",
+      "aiplatform.googleapis.com",
+      "iap.googleapis.com",
+      "modelarmor.googleapis.com",
+      "dlp.googleapis.com",
+      "agentregistry.googleapis.com",
+      "compute.googleapis.com",
+      "dns.googleapis.com",
+    ]
+  }
+}
+
 module "project" {
   source                  = "terraform-google-modules/project-factory/google"
   version                 = "~> 18.0"
@@ -25,24 +179,7 @@ module "project" {
   default_service_account = "keep"
   deletion_policy         = "DELETE"
 
-  activate_apis = [
-    "cloudresourcemanager.googleapis.com",
-    "serviceusage.googleapis.com",
-    "iamcredentials.googleapis.com",
-    "iam.googleapis.com",
-    "cloudbilling.googleapis.com",
-    "cloudkms.googleapis.com",
-    "servicenetworking.googleapis.com",
-    "secretmanager.googleapis.com",
-    "notebooks.googleapis.com",
-    "aiplatform.googleapis.com",
-    "iap.googleapis.com",
-    "modelarmor.googleapis.com",
-    "dlp.googleapis.com",
-    "agentregistry.googleapis.com",
-    "compute.googleapis.com",
-    "dns.googleapis.com",
-  ]
+  activate_apis = distinct(flatten(values(local.per_module_services)))
 
   disable_dependent_services  = false
   disable_services_on_destroy = false
